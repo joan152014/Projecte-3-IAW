@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "E-commerce Platform",
+    "slug": "ecommerce-platform",
+    "description": "Plataforma completa de comercio electrónico con carrito, pagos y gestión de inventario",
+    "objective": "Crear una tienda online escalable con gestión de productos, carrito de compras, pasarela de pagos y panel de administración.",
+    "difficulty": "avanzado",
+    "stack": ["Laravel", "Livewire", "Alpine.js", "MySQL", "Stripe", "Redis"],
+    "modules": ["Eloquent", "Authentication", "Middleware", "Cashier", "Notifications", "Queues", "Events"],
+    "features": [
+      "Catálogo de productos con filtros y búsqueda",
+      "Carrito de compras persistente",
+      "Procesamiento de pagos con Stripe",
+      "Panel de administración para gestión de productos",
+      "Sistema de reseñas y valoraciones",
+      "Notificaciones por email",
+      "Gestión de inventario en tiempo real",
+      "Órdenes y facturación automática"
+    ],
+    "image": "/images/ecomerce.jpeg"
+  },
+  {
+    "id": 2,
+    "title": "CMS Corporativo",
+    "slug": "corporate-cms",
+    "description": "Sistema de gestión de contenidos para empresas con múltiples roles y permisos",
+    "objective": "Desarrollar un CMS flexible para empresas que permita gestionar contenido web, usuarios y permisos de forma intuitiva.",
+    "difficulty": "intermedio",
+    "stack": ["Laravel", "Vue.js", "Tailwind CSS", "MySQL", "Spatie Permissions"],
+    "modules": ["Eloquent", "Blade", "Authorization", "Filesystem", "Scheduling", "Mail"],
+    "features": [
+      "Editor WYSIWYG para contenido",
+      "Gestión de usuarios y roles",
+      "Sistema de permisos granulares",
+      "Gestión de archivos multimedia",
+      "Blog integrado",
+      "SEO automático",
+      "Backups programados",
+      "Formularios personalizables"
+    ],
+    "image": "/images/cms.png"
+  },
+  {
+    "id": 3,
+    "title": "API para App Móvil",
+    "slug": "mobile-app-api",
+    "description": "Backend RESTful para aplicación móvil con autenticación y caché",
+    "objective": "Crear una API robusta y escalable que sirva como backend para una aplicación móvil de delivery.",
+    "difficulty": "intermedio",
+    "stack": ["Laravel", "Sanctum", "Redis", "MySQL", "Laravel Octane"],
+    "modules": ["API Resources", "Sanctum", "Rate Limiting", "Cache", "Queues", "Notifications"],
+    "features": [
+      "Autenticación mediante tokens",
+      "Rate limiting por usuario",
+      "Sistema de notificaciones push",
+      "Geolocalización y mapas",
+      "Caché de consultas frecuentes",
+      "Webhooks para integraciones",
+      "Documentación automática con Swagger",
+      "Testing automatizado"
+    ],
+    "image": "/images/api.jpeg"
+  },
+  {
+    "id": 4,
+    "title": "Foro Comunitario",
+    "slug": "community-forum",
+    "description": "Plataforma de foro con sistema de reputación y gamificación",
+    "objective": "Crear un foro moderno con sistema de puntos, insignias y reputación de usuarios.",
+    "difficulty": "avanzado",
+    "stack": ["Laravel", "Tailwind CSS", "Alpine.js", "MySQL", "Meilisearch"],
+    "modules": ["Eloquent Relationships", "Policies", "Notifications", "Events", "Search", "Scout"],
+    "features": [
+      "Sistema de hilos y respuestas",
+      "Votaciones y reputación",
+      "Insignias y logros",
+      "Búsqueda avanzada con Meilisearch",
+      "Notificaciones en tiempo real",
+      "Perfiles de usuario",
+      "Sistema de seguimiento",
+      "Moderación y reportes"
+    ],
+    "image": "/images/foro.jpeg"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Autenticación con Laravel Breeze",
+    "slug": "laravel-breeze-auth",
+    "description": "Implementa un sistema de autenticación completo con Laravel Breeze",
+    "tags": ["auth", "starter-kits", "breeze", "authentication"],
+    "difficulty": "principiante",
+    "time": "15 minutos",
+    "image": "/images/laravel-breeze.png",
+    "prerequisites": ["Laravel 10+", "Node.js y NPM"],
+    "steps": [
+      "Instala Laravel Breeze: composer require laravel/breeze --dev",
+      "Ejecuta el comando de instalación: php artisan breeze:install",
+      "Ejecuta las migraciones: php artisan migrate",
+      "Instala y compila assets: npm install && npm run dev",
+      "Accede a /login o /register en tu navegador"
+    ],
+    "code_snippets": [
+      {
+        "title": "Instalación",
+        "code": "composer require laravel/breeze --dev\nphp artisan breeze:install\nphp artisan migrate\nnpm install\nnpm run dev"
+      },
+      {
+        "title": "Rutas de autenticación",
+        "code": "// Breeze añade rutas automáticamente\nRoute::get('/dashboard', function () {\n    return view('dashboard');\n})->middleware(['auth', 'verified'])->name('dashboard');"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "API RESTful con Laravel Sanctum",
+    "slug": "api-rest-sanctum",
+    "description": "Crea una API RESTful con autenticación usando Laravel Sanctum",
+    "tags": ["api", "sanctum", "authentication", "rest", "token"],
+    "difficulty": "intermedio",
+    "time": "30 minutos",
+    "image": "/images/laravel-sanctum",
+    "prerequisites": ["Laravel 10+", "Conocimientos de APIs REST"],
+    "steps": [
+      "Instala Sanctum: composer require laravel/sanctum",
+      "Publica y ejecuta migraciones: php artisan vendor:publish --provider=\"Laravel\\Sanctum\\SanctumServiceProvider\" && php artisan migrate",
+      "Agrega el trait HasApiTokens al modelo User",
+      "Crea rutas API en routes/api.php",
+      "Implementa el controlador de autenticación"
+    ],
+    "code_snippets": [
+      {
+        "title": "Configuración del modelo User",
+        "code": "use Laravel\\Sanctum\\HasApiTokens;\n\nclass User extends Authenticatable\n{\n    use HasApiTokens, HasFactory, Notifiable;\n}"
+      },
+      {
+        "title": "Rutas API",
+        "code": "Route::post('/login', [AuthController::class, 'login']);\nRoute::post('/register', [AuthController::class, 'register']);\n\nRoute::middleware('auth:sanctum')->group(function () {\n    Route::get('/user', function (Request $request) {\n        return $request->user();\n    });\n    Route::post('/logout', [AuthController::class, 'logout']);\n});"
+      },
+      {
+        "title": "Controlador de autenticación",
+        "code": "public function login(Request $request)\n{\n    $credentials = $request->validate([\n        'email' => 'required|email',\n        'password' => 'required',\n    ]);\n    \n    if (Auth::attempt($credentials)) {\n        $user = Auth::user();\n        $token = $user->createToken('auth-token')->plainTextToken;\n        \n        return response()->json([\n            'user' => $user,\n            'token' => $token\n        ]);\n    }\n    \n    return response()->json(['message' => 'Invalid credentials'], 401);\n}"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "CRUD completo con Eloquent",
+    "slug": "crud-eloquent-completo",
+    "description": "Implementa operaciones CRUD completas usando Eloquent ORM",
+    "tags": ["eloquent", "crud", "database", "controllers"],
+    "difficulty": "principiante",
+    "time": "20 minutos",
+    "image": "/images/crud-eloquent.jpg",
+    "prerequisites": ["Laravel básico"],
+    "steps": [
+      "Crea modelo y migración: php artisan make:model Product -m",
+      "Define la estructura en la migración",
+      "Ejecuta la migración: php artisan migrate",
+      "Crea el controlador con Resource",
+      "Define las rutas"
+    ],
+    "code_snippets": [
+      {
+        "title": "Migración",
+        "code": "public function up()\n{\n    Schema::create('products', function (Blueprint $table) {\n        $table->id();\n        $table->string('name');\n        $table->text('description')->nullable();\n        $table->decimal('price', 10, 2);\n        $table->integer('stock')->default(0);\n        $table->timestamps();\n    });\n}"
+      },
+      {
+        "title": "Controlador",
+        "code": "class ProductController extends Controller\n{\n    public function index()\n    {\n        $products = Product::paginate(10);\n        return view('products.index', compact('products'));\n    }\n    \n    public function store(Request $request)\n    {\n        $validated = $request->validate([\n            'name' => 'required|max:255',\n            'price' => 'required|numeric|min:0',\n            'stock' => 'required|integer|min:0'\n        ]);\n        \n        Product::create($validated);\n        return redirect()->route('products.index');\n    }\n}"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Sistema de roles y permisos",
+    "slug": "roles-permisos-spatie",
+    "description": "Implementa roles y permisos con el paquete Spatie",
+    "tags": ["auth", "authorization", "spatie", "roles", "permissions"],
+    "difficulty": "avanzado",
+    "time": "45 minutos",
+    "image": "/images/roles-permisos.jpg",
+    "prerequisites": ["Laravel 10+", "Autenticación básica"],
+    "steps": [
+      "Instala el paquete: composer require spatie/laravel-permission",
+      "Publica migraciones: php artisan vendor:publish --provider=\"Spatie\\Permission\\PermissionServiceProvider\"",
+      "Ejecuta migraciones: php artisan migrate",
+      "Agrega el trait HasRoles al modelo User",
+      "Crea roles y permisos en un seeder"
+    ],
+    "code_snippets": [
+      {
+        "title": "Modelo User",
+        "code": "use Spatie\\Permission\\Traits\\HasRoles;\n\nclass User extends Authenticatable\n{\n    use HasRoles;\n}"
+      },
+      {
+        "title": "Seeder de roles y permisos",
+        "code": "use Spatie\\Permission\\Models\\Role;\nuse Spatie\\Permission\\Models\\Permission;\n\npublic function run()\n{\n    Permission::create(['name' => 'edit articles']);\n    Permission::create(['name' => 'delete articles']);\n    Permission::create(['name' => 'publish articles']);\n    \n    $role = Role::create(['name' => 'writer']);\n    $role->givePermissionTo('edit articles');\n    \n    $role = Role::create(['name' => 'admin']);\n    $role->givePermissionTo(Permission::all());\n}"
+      },
+      {
+        "title": "Uso en controladores",
+        "code": "public function edit(Article $article)\n{\n    if (!auth()->user()->can('edit articles')) {\n        abort(403);\n    }\n    \n    // o con policies\n    $this->authorize('update', $article);\n}"
+      }
+    ]
+  }
+]

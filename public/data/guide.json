@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Routing en Laravel",
+    "slug": "routing",
+    "category": "basics",
+    "difficulty": "principiante",
+    "description": "El sistema de enrutamiento de Laravel es elegante y expresivo.",
+    "content": "**Routing en Laravel**\n\nLaravel permite definir rutas de manera simple y potente.\n\n```php\n// Rutas básicas\nRoute::get('/users', function () {\n    return 'Lista de usuarios';\n});\n\nRoute::post('/users', function () {\n    return 'Crear usuario';\n});\n\n// Rutas con parámetros\nRoute::get('/users/{id}', function ($id) {\n    return 'Usuario ' . $id;\n});\n\n// Rutas con nombre\nRoute::get('/profile', function () {\n    return 'Perfil';\n})->name('profile');\n```"
+  },
+  {
+    "id": 2,
+    "title": "MVC en Laravel",
+    "slug": "mvc",
+    "category": "architecture",
+    "difficulty": "intermedio",
+    "description": "Laravel sigue el patrón Modelo-Vista-Controlador.",
+    "content": "**MVC en Laravel**\n\n- **Modelo**: Gestiona datos y lógica de negocio\n- **Vista**: Maneja la presentación\n- **Controlador**: Procesa peticiones y coordina\n\n```php\n// Ruta\nRoute::get('/users', [UserController::class, 'index']);\n\n// Controlador\nclass UserController extends Controller\n{\n    public function index()\n    {\n        $users = User::all();\n        return view('users.index', compact('users'));\n    }\n}\n\n// Modelo\nclass User extends Model\n{\n    protected $fillable = ['name', 'email'];\n}\n```"
+  },
+  {
+    "id": 3,
+    "title": "Controllers",
+    "slug": "controllers",
+    "category": "basics",
+    "difficulty": "principiante",
+    "description": "Los controladores agrupan la lógica de manejo de peticiones.",
+    "content": "**Controllers en Laravel**\n\n```php\n// Crear controlador\nphp artisan make:controller UserController\n\n// Controlador básico\nclass UserController extends Controller\n{\n    public function index()\n    {\n        return User::all();\n    }\n    \n    public function show($id)\n    {\n        return User::findOrFail($id);\n    }\n    \n    public function store(Request $request)\n    {\n        return User::create($request->all());\n    }\n}\n```"
+  },
+  {
+    "id": 4,
+    "title": "Blade Templates",
+    "slug": "blade",
+    "category": "views",
+    "difficulty": "principiante",
+    "description": "Blade es el motor de plantillas de Laravel.",
+    "content": "**Blade Templates**\n\n```blade\n{{-- Sintaxis básica --}}\n{{ $variable }}\n\n{{-- Estructuras de control --}}\n@if($condition)\n    <p>Es verdadero</p>\n@else\n    <p>Es falso</p>\n@endif\n\n@foreach($users as $user)\n    <li>{{ $user->name }}</li>\n@endforeach\n\n{{-- Herencia de plantillas --}}\n@extends('layouts.app')\n\n@section('content')\n    <h1>Mi contenido</h1>\n@endsection\n```"
+  },
+  {
+    "id": 5,
+    "title": "Eloquent ORM",
+    "slug": "eloquent",
+    "category": "database",
+    "difficulty": "intermedio",
+    "description": "Eloquent es el ORM de Laravel para trabajar con bases de datos.",
+    "content": "**Eloquent ORM**\n\n```php\n// Consultas básicas\n$users = User::all();\n$user = User::find(1);\n$users = User::where('active', true)->get();\n\n// Relaciones\nclass User extends Model {\n    public function posts() {\n        return $this->hasMany(Post::class);\n    }\n}\n\n$user = User::with('posts')->find(1);\nforeach($user->posts as $post) {\n    echo $post->title;\n}\n\n// Crear y actualizar\n$user = new User(['name' => 'Juan']);\n$user->save();\n\n$user = User::create(['name' => 'María']);\n$user->update(['name' => 'Ana']);\n```"
+  },
+  {
+    "id": 6,
+    "title": "Migrations",
+    "slug": "migrations",
+    "category": "database",
+    "difficulty": "principiante",
+    "description": "Las migraciones son control de versiones para la base de datos.",
+    "content": "**Migrations**\n\n```php\n// Crear migración\nphp artisan make:migration create_users_table\n\n// Ejemplo de migración\npublic function up()\n{\n    Schema::create('users', function (Blueprint $table) {\n        $table->id();\n        $table->string('name');\n        $table->string('email')->unique();\n        $table->timestamps();\n    });\n}\n\npublic function down()\n{\n    Schema::dropIfExists('users');\n}\n\n// Ejecutar migraciones\nphp artisan migrate\nphp artisan migrate:rollback\nphp artisan migrate:fresh\n```"
+  },
+  {
+    "id": 7,
+    "title": "Middleware",
+    "slug": "middleware",
+    "category": "security",
+    "difficulty": "intermedio",
+    "description": "Middleware filtra las peticiones HTTP.",
+    "content": "**Middleware**\n\n```php\n// Crear middleware\nphp artisan make:middleware CheckRole\n\n// Implementación\npublic function handle($request, Closure $next, $role)\n{\n    if (! $request->user() || $request->user()->role !== $role) {\n        abort(403);\n    }\n    return $next($request);\n}\n\n// Usar middleware\nRoute::get('/admin', function () {\n    return 'Admin panel';\n})->middleware('auth');\n\nRoute::middleware(['auth'])->group(function () {\n    Route::get('/dashboard', [DashboardController::class, 'index']);\n});\n```"
+  },
+  {
+    "id": 8,
+    "title": "Validation",
+    "slug": "validation",
+    "category": "security",
+    "difficulty": "intermedio",
+    "description": "Sistema de validación robusto para datos de entrada.",
+    "content": "**Validation**\n\n```php\n// Validación en controladores\n$validated = $request->validate([\n    'title' => 'required|max:255',\n    'email' => 'required|email|unique:users',\n    'password' => 'required|min:8|confirmed',\n    'age' => 'required|integer|min:18'\n]);\n\n// Form Request\nphp artisan make:request StorePostRequest\n\nclass StorePostRequest extends FormRequest\n{\n    public function rules()\n    {\n        return [\n            'title' => 'required|unique:posts|max:255',\n            'body' => 'required',\n        ];\n    }\n}\n```"
+  }
+]
